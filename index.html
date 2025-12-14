@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NBN Connection Box Lights Guide | Australia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .nbn-box {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .nbn-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        .light-indicator {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .nav-tabs .active {
+            border-bottom: 3px solid #3b82f6;
+            color: #3b82f6;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <header class="bg-blue-600 text-white py-6">
+        <div class="container mx-auto px-4">
+            <h1 class="text-3xl md:text-4xl font-bold text-center">Australian NBN Connection Box Lights Guide</h1>
+            <p class="text-center mt-2 text-blue-100">Understand what your NBN box lights mean and troubleshoot connection issues</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">NBN Connection Types</h2>
+            <p class="text-gray-600 mb-4">Australia's National Broadband Network (NBN) uses different technologies depending on your location. Each connection type has a specific network device with indicator lights that show the status of your connection.</p>
+            
+            <div class="flex flex-wrap border-b border-gray-200 mb-6 nav-tabs">
+                <button class="px-4 py-2 font-medium text-gray-600 hover:text-blue-500 active" onclick="openTab(event, 'fttn')">FTTN</button>
+                <button class="px-4 py-2 font-medium text-gray-600 hover:text-blue-500" onclick="openTab(event, 'fttc')">FTTC</button>
+                <button class="px-4 py-2 font-medium text-gray-600 hover:text-blue-500" onclick="openTab(event, 'fttb')">FTTB</button>
+                <button class="px-4 py-2 font-medium text-gray-600 hover:text-blue-500" onclick="openTab(event, 'fttp')">FTTP</button>
+                <button class="px-4 py-2 font-medium text-gray-600 hover:text-blue-500" onclick="openTab(event, 'fixed-wireless')">Fixed Wireless</button>
+            </div>
+
+            <!-- FTTN Tab -->
+            <div id="fttn" class="tab-content active">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4">FTTN (Fibre to the Node)</h3>
+                        <p class="text-gray-600 mb-4">FTTN connects your home to a nearby street cabinet (node) via existing copper wires. You'll typically have a VDSL modem/router.</p>
+                        <img src="https://www.nbnco.com.au/content/dam/nbnco2/images/blog/2020/FTTN-connection-diagram.jpg" alt="FTTN Connection Diagram" class="w-full rounded-lg mb-4">
+                        <img src="https://www.nbnco.com.au/content/dam/nbnco2/images/blog/2020/fttn-modem.jpg" alt="FTTN Modem" class="w-full rounded-lg">
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4">Common FTTN Modem Lights</h4>
+                        <div class="space-y-4">
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h5 class="font-medium flex items-center">
+                                    <span class="light-indicator bg-green-500"></span> Power Light (Solid Green)
+                                </h5>
+                                <p class="text-gray-600 mt-1">Modem is powered on and functioning normally.</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h5 class="font-medium flex items-center">
+                                    <span class="light-indicator bg-blue-500"></span> DSL Light (Solid Blue)
+                                </h5>
+                                <p class="text-gray-600 mt-1">Successful connection to the NBN network.</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h5 class="font-medium flex items-center">
+                                    <span class="light-indicator bg-blue-500 animate-pulse"></span> DSL Light (Flashing Blue)
+                                </h5>
+                                <p class="text-gray-600 mt-1">Modem is attempting to establish a connection.</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h5 class="font-medium flex items-center">
+                                    <span class="light-indicator bg-red-500"></span> DSL Light (Red or Off)
+                                </h5>
+                                <p class="text-gray-600 mt-1">Connection issue - check cables or contact provider.</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h5 class="font-medium flex items-center">
+                                    <span class="light-indicator bg-green-500"></span> Internet Light (Solid Green)
+                                </h5>
+                                <p class="text-gray-600 mt-1">Active internet connection.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FTTC Tab -->
+            <div id="fttc" class="tab-content">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4">FTTC (Fibre to the Curb)</h3>
+                        <p class="text-gray-600 mb-4">FTTC brings fibre to a small distribution point near your property, with the final connection via existing copper wires.</p>
+                        <img src="https://www.nbnco.com.au/content/dam/nbnco2/images/blog/2020/FTTC-connection-diagram.jpg" alt="FTTC Connection Diagram" class="w-full rounded-lg mb-4">
+                        <img src="https://www.nbnco.com.au/content/dam/nbnco2/images/blog/2020/fttc-ncd.jpg" alt="FTTC NCD" class="w-full rounded-lg">
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4">FTTC NCD (Network Connection Device) Lights</h4>
+                        <div class="space-y-4">
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h5 class="font-medium flex items-center">
+                                    <span class="light-indicator bg-green-500"></span> Power Light (Solid Green)
+                                </h5>
+                                <p class="text-gray-600 mt-1">Device is powered on and functioning normally.</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h5 class="font-medium flex items-center">
+                                    <span class="light-indicator bg-blue-500"></span> DSL Light (Solid Blue)
+                                </h5>
+                                <p class="text-gray-600 mt-1">Successful connection to the NBN network.</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h5 class="font-medium flex items-center">
+                                    <span class="light-indicator bg-blue-500 animate-pulse"></span> DSL Light (Flashing Blue)
+                                </h5>
+                                <p class="text-gray-600 mt-1">Device is synchronizing with the network.</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h5 class="font-medium flex items-center">
+                                    <span class="light-indicator bg-red-500"></span> DSL Light (Red or Off)
+                                </h5>
+                                <p class="text-gray-600 mt-1">Connection issue - check cables or contact provider.</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h5 class="font-medium flex items-center">
+                                    <span class="light-indicator bg-green-500"></span> Ethernet Light (Solid Green)
+                                </h5>
+                                <p class="text-gray-600 mt-1">Connection to your router is active.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FTTB Tab -->
+            <div id="fttb" class="tab-content">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4">FTTB (Fibre to the Building)</h3>
+                        <p class="text-gray-600 mb-4">FTTB connects fibre to the building's communications room, with the final connection via existing copper wiring to individual apartments.</p>
+                        <img src="https://www.nbnco.com.au/content/dam/nbnco2/images/blog/2020/FTTB-connection-diagram.jpg" alt="FTTB Connection Diagram" class="w-full rounded-lg mb-4">
+                        <img src="https://www.nbnco.com.au/content/dam/nbnco2/images/blog/2020/fttb-modem.jpg" alt="FTTB Modem" class="w-full rounded-lg">
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4">FTTB Modem Lights</h4>
+                        <div class="space-y-4">
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h5 class="font-medium flex items-center">
+                                    <span class="light-indicator bg-green-500"></span> Power Light (Solid Green)
+                                </h5>
+                                <p class="text-gray-600 mt-1">Modem is powered on and functioning normally.</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h5 class="font-medium flex items-center">
+                                    <span class="light-indicator bg-blue-500"></span> DSL Light (Solid Blue)
+                                </h5>
+                                <p class="text-gray-600 mt-1">Successful connection to the NBN network.</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h5 class="font-medium flex items-center">
+                                    <span class="light-indicator bg-blue-500 animate-pulse"></span> DSL Light (Flashing Blue)
+                                </h5>
+                                <p class="text-gray-600 mt-1">Modem is attempting to establish a connection.</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h5 class="font-medium flex items-center">
+                                    <span class="light-indicator bg-red-500"></span> DSL Light (Red or Off)
+                                </h5>
+                                <p class="text-gray-600 mt-1">Connection issue - check cables or contact provider.</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h5 class="font-medium flex items-center">
+                                    <span class="light-indicator bg-green-500"></span> Internet Light (Solid Green)
+                                </h5>
+                                <p class="text-gray-600 mt-1">Active internet connection.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FTTP Tab -->
+            <div id="fttp" class="tab-content">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4">FTTP (Fibre to the Premises)</h3>
+                        <p class="text-gray-600 mb-4">FTTP provides a full fibre connection directly to your home or business, offering the fastest and most reliable NBN connection.</p>
+                        <img src="https://www.nbnco.com.au/content/dam/nbnco2/images/blog/2020/FTTP-connection-diagram.jpg" alt="FTTP Connection Diagram" class="w-full rounded-lg mb-4">
+                        <img src="https://www.nbnco.com.au/content/dam/nbnco2/images/blog/2020/fttp-ntd.jpg" alt="FTTP NTD" class="w-full rounded-lg">
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4">FTTP NTD (Network Termination Device) Lights</h4>
+                        <div class="space-y-4">
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h5 class="font-medium flex items-center">
+                                    <span class="light-indicator bg-green-500"></span> Power Light (Solid Green)
+                                </h5>
+                                <p class="text-gray-600 mt-1">Device is powered on and functioning normally.</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h5 class="font-medium flex items-center">
+                                    <span class="light-indicator bg-green-500"></span> Optical Light (Solid Green)
+                                </h5>
+                                <p class="text-gray-600 mt-1">Fibre connection is active and stable.</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h5 class="font-medium flex items-center">
+                                    <span class="light-indicator bg-red-500"></span> Optical Light (Red or Off)
+                                </h5>
+                                <p class="text-gray-600 mt-1">Fibre connection issue - contact provider.</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h5 class="font-medium flex items-center">
+                                    <span class="light-indicator bg-green-500"></span> UNI-D Port Light (Solid Green)
+                                </h5>
+                                <p class="text-gray-600 mt-1">Active connection to your router on this port.</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h5 class="font-medium flex items-center">
+                                    <span class="light-indicator bg-green-500 animate-pulse"></span> UNI-D Port Light (Flashing Green)
+                                </h5>
+                                <p class="text-gray-600 mt-1">Data is being transmitted through this port.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fixed Wireless Tab -->
+            <div id="fixed-wireless" class="tab-content">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4">Fixed Wireless</h3>
+                        <p class="text-gray-600 mb-4">Fixed Wireless connects your home to the NBN via radio signals from a transmission tower, using an outdoor antenna and indoor modem.</p>
+                        <img src="https://www.nbnco.com.au/content/dam/nbnco2/images/blog/2020/fixed-wireless-connection-diagram.jpg" alt="Fixed Wireless Connection Diagram" class="w-full rounded-lg mb-4">
+                        <img src="https://www.nbnco.com.au/content/dam/nbnco2/images/blog/2020/fixed-wireless-modem.jpg" alt="Fixed Wireless Modem" class="w-full rounded-lg">
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4">Fixed Wireless Modem Lights</h4>
+                        <div class="space-y-4">
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h5 class="font-medium flex items-center">
+                                    <span class="light-indicator bg-green-500"></span> Power Light (Solid Green)
+                                </h5>
+                                <p class="text-gray-600 mt-1">Modem is powered on and functioning normally.</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h5 class="font-medium flex items-center">
+                                    <span class="light-indicator bg-blue-500"></span> Signal Light (Solid Blue)
+                                </h5>
+                                <p class="text-gray-600 mt-1">Strong connection to the wireless tower.</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h5 class="font-medium flex items-center">
+                                    <span class="light-indicator bg-yellow-500"></span> Signal Light (Amber)
+                                </h5>
+                                <p class="text-gray-600 mt-1">Moderate signal strength - may affect performance.</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h5 class="font-medium flex items-center">
+                                    <span class="light-indicator bg-red-500"></span> Signal Light (Red or Off)
+                                </h5>
+                                <p class="text-gray-600 mt-1">No signal - check antenna alignment or contact provider.</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h5 class="font-medium flex items-center">
+                                    <span class="light-indicator bg-green-500"></span> Internet Light (Solid Green)
+                                </h5>
+                                <p class="text-gray-600 mt-1">Active internet connection.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Troubleshooting Tips</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-blue-50 p-4 rounded-lg">
+                    <h3 class="font-semibold text-blue-700 flex items-center mb-2">
+                        <i class="fas fa-lightbulb mr-2"></i> Quick Fixes
+                    </h3>
+                    <ul class="list-disc pl-5 text-gray-700 space-y-1">
+                        <li>Restart your NBN device and router</li>
+                        <li>Check all cables are securely connected</li>
+                        <li>Try a different power outlet</li>
+                        <li>For Fixed Wireless, ensure antenna has clear line of sight</li>
+                    </ul>
+                </div>
+                <div class="bg-orange-50 p-4 rounded-lg">
+                    <h3 class="font-semibold text-orange-700 flex items-center mb-2">
+                        <i class="fas fa-exclamation-triangle mr-2"></i> When to Contact Your Provider
+                    </h3>
+                    <ul class="list-disc pl-5 text-gray-700 space-y-1">
+                        <li>Red lights that don't resolve after restarting</li>
+                        <li>No lights on the NBN device</li>
+                        <li>Consistent dropouts or slow speeds</li>
+                        <li>Physical damage to equipment</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <h3 class="text-xl font-bold">NBN Connection Guide</h3>
+                    <p class="text-gray-400">Understanding your NBN connection</p>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-6 pt-6 text-center text-gray-400 text-sm">
+                <p>This is an informational guide only. For official NBN information, visit <a href="https://www.nbnco.com.au" class="text-blue-400 hover:underline">nbnco.com.au</a></p>
+                <p class="mt-2">© 2023 NBN Connection Guide. All images property of NBN Co.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function openTab(evt, tabName) {
+            // Hide all tab content
+            const tabContents = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove("active");
+            }
+
+            // Remove active class from all tab buttons
+            const tabButtons = document.querySelectorAll(".nav-tabs button");
+            tabButtons.forEach(button => {
+                button.classList.remove("active");
+            });
+
+            // Show the current tab and mark button as active
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>
